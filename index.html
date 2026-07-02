@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Firman Maulana</title>
+<style>
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  background: #0b1220;
+  color: #fff;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: #22d3ee;
+  text-decoration: none;
+  transition: color .3s;
+}
+a:hover {
+  color: #7dd8e8;
+}
+
+/* Nav */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(11,18,32,.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(34,211,238,.1);
+}
+
+nav ul {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  list-style: none;
+  padding: 1rem;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: #94a3b8;
+  font-size: .875rem;
+  font-weight: 500;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  padding: .25rem 0;
+  position: relative;
+}
+nav a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #22d3ee;
+  transition: width .3s;
+}
+nav a:hover::after,
+nav a.active::after {
+  width: 100%;
+}
+nav a:hover {
+  color: #22d3ee;
+}
+
+/* Sections */
+section {
+  padding: 5rem 1.5rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 2.5rem;
+  text-align: center;
+  color: #22d3ee;
+  letter-spacing: -.5px;
+}
+
+/* Hero */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  padding-top: 5rem;
+}
+
+#hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 50% 50%, rgba(34,211,238,.08) 0%, transparent 50%);
+  animation: glowPulse 6s ease-in-out infinite alternate;
+}
+
+@keyframes glowPulse {
+  0% { transform: scale(1); opacity: .5; }
+  100% { transform: scale(1.2); opacity: 1; }
+}
+
+.profile-pic {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #22d3ee, #0891b2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  font-weight: 700;
+  color: #0b1220;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 0 40px rgba(34,211,238,.3);
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+#hero h1 {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -1px;
+  position: relative;
+  z-index: 1;
+}
+
+#hero h1 span {
+  color: #22d3ee;
+}
+
+#hero .tagline {
+  font-size: clamp(1rem, 3vw, 1.25rem);
+  color: #94a3b8;
+  margin-top: .75rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* About */
+#about p {
+  color: #cbd5e1;
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 1rem;
+  font-size: 1.05rem;
+}
+
+/* Skills */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 1rem;
+}
+
+.skill-badge {
+  background: rgba(34,211,238,.08);
+  border: 1px solid rgba(34,211,238,.15);
+  border-radius: 12px;
+  padding: 1rem .5rem;
+  text-align: center;
+  font-weight: 600;
+  font-size: .9rem;
+  color: #22d3ee;
+  transition: all .3s;
+}
+
+.skill-badge:hover {
+  background: rgba(34,211,238,.15);
+  border-color: #22d3ee;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(34,211,238,.12);
+}
+
+/* Projects */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.project-card {
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 16px;
+  padding: 1.75rem;
+  transition: all .4s;
+}
+
+.project-card:hover {
+  border-color: rgba(34,211,238,.25);
+  transform: translateY(-5px);
+  box-shadow: 0 12px 32px rgba(34,211,238,.08);
+}
+
+.project-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: .5rem;
+  color: #22d3ee;
+}
+
+.project-card p {
+  color: #94a3b8;
+  font-size: .9rem;
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+.project-card .project-link {
+  font-size: .85rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+}
+.project-card .project-link::after {
+  content: '→';
+  transition: transform .3s;
+}
+.project-card .project-link:hover::after {
+  transform: translateX(4px);
+}
+
+/* Contact */
+.contact-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.contact-links a {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .75rem 1.25rem;
+  background: rgba(34,211,238,.06);
+  border: 1px solid rgba(34,211,238,.12);
+  border-radius: 12px;
+  font-size: .9rem;
+  font-weight: 500;
+  color: #e2e8f0;
+  transition: all .3s;
+}
+
+.contact-links a:hover {
+  background: rgba(34,211,238,.12);
+  border-color: #22d3ee;
+  color: #22d3ee;
+  transform: translateY(-2px);
+}
+
+.contact-links .icon {
+  font-size: 1.2rem;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 2rem 1.5rem;
+  border-top: 1px solid rgba(34,211,238,.08);
+  color: #475569;
+  font-size: .85rem;
+}
+
+/* Scroll animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  section {
+    padding: 3.5rem 1.25rem;
+  }
+  nav ul {
+    gap: .85rem;
+  }
+  nav a {
+    font-size: .75rem;
+  }
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+  .contact-links {
+    flex-direction: column;
+    align-items: center;
+  }
+  .contact-links a {
+    width: 100%;
+    max-width: 280px;
+    justify-content: center;
+  }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <ul>
+    <li><a href="#hero">Beranda</a></li>
+    <li><a href="#about">Tentang</a></li>
+    <li><a href="#skills">Keahlian</a></li>
+    <li><a href="#projects">Proyek</a></li>
+    <li><a href="#contact">Kontak</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="profile-pic">FM</div>
+  <h1><span>Firman</span> Maulana</h1>
+  <p class="tagline">Idealis, progresif dan berintegritas</p>
+</section>
+
+<section id="about">
+  <h2 class="section-title reveal">Tentang Saya</h2>
+  <p class="reveal">Mahasiswa Hubungan Internasional yang percaya bahwa perubahan nyata lahir dari pemikiran kritis dan aksi kolektif. Aktif di pelbagai organisasi social movement, saya terus belajar menjembatani idealisme dengan realitas.</p>
+  <p class="reveal">Berkomitmen pada nilai-nilai progresif dan integritas, saya meyakini bahwa setiap langkah kecil bisa menjadi fondasi bagi perubahan yang lebih besar.</p>
+</section>
+
+<section id="skills">
+  <h2 class="section-title reveal">Keahlian</h2>
+  <div class="skills-grid">
+    <div class="skill-badge reveal">Problem Solving</div>
+    <div class="skill-badge reveal">Negosiasi</div>
+    <div class="skill-badge reveal">Politikus</div>
+    <div class="skill-badge reveal">Persuasif</div>
+    <div class="skill-badge reveal">Orator</div>
+    <div class="skill-badge reveal">Kolaboratif</div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2 class="section-title reveal">Proyek</h2>
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <h3>Instagram Channel</h3>
+      <p>Menjadikan tampilan Instagram yang lebih profesional untuk personal branding dan meningkatkan citra diri.</p>
+      <a class="project-link" href="https://instagram.com/inifirman_m" target="_blank">@inifirman_m</a>
+    </div>
+    <div class="project-card reveal">
+      <h3>TikTok Channel</h3>
+      <p>Menjadikan tampilan TikTok yang lebih profesional untuk personal branding dengan potensi FYP.</p>
+      <a class="project-link" href="https://tiktok.com/@inifirman_m" target="_blank">@inifirman_m</a>
+    </div>
+    <div class="project-card reveal">
+      <h3>Facebook Channel</h3>
+      <p>Menjadikan tampilan Facebook yang lebih profesional untuk personal branding dan memperkuat jejaring.</p>
+      <a class="project-link" href="https://facebook.com/inifirman_m" target="_blank">@inifirman_m</a>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2 class="section-title reveal">Kontak</h2>
+  <div class="contact-links">
+    <a href="https://instagram.com/inifirman_m" target="_blank" class="reveal"><span class="icon">📷</span> @inifirman_m</a>
+    <a href="https://linkedin.com/in/firman-maulana" target="_blank" class="reveal"><span class="icon">💼</span> Firman Maulana</a>
+    <a href="https://github.com/inifirman_m" target="_blank" class="reveal"><span class="icon">🐙</span> github.com/inifirman_m</a>
+    <a href="mailto:fiirmaan540@gmail.com" class="reveal"><span class="icon">✉️</span> fiirmaan540@gmail.com</a>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 Firman Maulana
+</footer>
+
+<script>
+// Scroll reveal animation
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: .15 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Active nav link on scroll
+const sections = document.querySelectorAll('section');
+const navLinks = document.querySelectorAll('nav a');
+
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(section => {
+    const top = section.offsetTop - 150;
+    if (window.scrollY >= top) {
+      current = section.getAttribute('id');
+    }
+  });
+  navLinks.forEach(link => {
+    link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+  });
+});
+</script>
+
+</body>
+</html>
